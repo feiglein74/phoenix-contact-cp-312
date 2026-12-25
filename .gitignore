@@ -1,0 +1,42 @@
+# ─── Privat ─────────────────────────────────────────────────────────────
+/20261218_144423.jpg
+# Original vom Handy (mit Metadaten); bereinigte Kopie in bilder/13_betrieb/
+/20261225_084745.jpg
+# Fotos in voller Auflösung (im Repo liegen verkleinerte Kopien)
+/bilder-original/
+
+# ─── Firmware und Daten des Herstellers ─────────────────────────────────
+# Urheberrechtlich geschützt bzw. gerätespezifisch (Schlüssel, Passwörter).
+# Flash-Sicherung, entpacktes Abbild, Registry-Texte, nk.bin-Dateien.
+# Aufbau und Auswertung stehen in research/FLASH_ANALYSE.md.
+/firmware/
+# Abbild und Dateien der Original-CF-Karte
+/cf-image/
+/cf-files/
+
+# ─── Herstellerunterlagen ───────────────────────────────────────────────
+# Urheberrechtlich geschützt. Bezeichnungen stehen in QUELLEN.md.
+/docs/
+
+# ─── Fremde Inhalte, bewusst nicht mitveröffentlicht ────────────────────
+# Fotos aus der Verkaufsanzeige (nicht selbst aufgenommen)
+/s-l1600*.webp
+
+# ─── Compiler und heruntergeladene Pakete ───────────────────────────────
+# Neu ladbar, Herkunft und Prüfsummen in tools/LIESMICH.md.
+/tools/cegcc/
+
+# ─── Bauergebnisse und Protokolle ───────────────────────────────────────
+*.o
+/tools/hallo/*.exe
+/tools/vncview/*.exe
+/tools/vncview/imports.txt
+/tools/panel/panel.exe
+/tools/panel/imports.txt
+/openocd_reset_halt_d3_20261224.log
+
+# ─── Betriebssystem / Werkzeuge ─────────────────────────────────────────
+Thumbs.db
+desktop.ini
+.DS_Store
+.claude/

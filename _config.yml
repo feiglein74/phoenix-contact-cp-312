@@ -1,0 +1,11 @@
+title: Phoenix Contact CP 312 ETH — repair, reverse engineering, Home Assistant panel
+description: >-
+  Repair and reverse-engineering notes for the Phoenix Contact CP 312 ETH
+  (2730682) operator panel built by Sütron: Intel PXA255, Windows CE 4.2.
+  JTAG and debug-console pinouts, bootloader monitor, boot from CF card,
+  flash dump analysis and a self-written MQTT touch panel.
+theme: jekyll-theme-minimal
+lang: en
+exclude:
+  - tools/
+  - TODO.md

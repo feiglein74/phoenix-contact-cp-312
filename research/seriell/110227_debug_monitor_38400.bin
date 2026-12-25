@@ -1,0 +1,80 @@
+*******Beginning System Initialization*******
+     SDCLK[1]   = MemClk
+     MemClk     = 99.53 MHz
+     Run Mode   = 4 * MemClk
+     Turbo Mode = Run Mode
+HW_IDENT 64MB
+
+Beginning SDRAM Scrub...
+SDRAM Scrub Complete
+
+******************************************************
+******************************************************
+******************************************************
+******************************************************
+******************************************************
+OEMInitDebugSerial using STUART
+
+Microsoft Windows CE Ethernet Bootloader Common Library Version 1.0 Built Nov  5 2004 09:48:43
+Microsoft Windows CE Ethernet Bootloader 3.3 for TESIPAN PXA255 (Jun 19 2006)
+set DBG_ETH_GLOBALS to 0
+
+Resetting factory default configuration ... 
+DisplID: 9
+Initializing SED1386 Graphic-Controller: SED1386_entry
+sw_init, DisplID: 9
+GetFrameBufferPointer(): PhysicalPortAddr: A8200000
+GetFrameBufferPointer(): PhysicalVmemAddr: A8400000
+GetFrameBufferPointer(): PhysicalBltAddr: A8300000
+ClearSEDBuffer:fbp=0xA8400000, numberofdwords=0x00050000
+SetRegisters... 
+SetMode -> Displayloescher 
+SEDSetPalette...
+System ready!
+Preparing for download...
+
+  NVRAM 128 kBytes found!
+  SRAM 0 kBytes found!
+Bank 0 : Intel StrataFlash Memory
+128 MBit Device / SyncFlash K3 (32 MBytes total)
+device running in normal mode ...
+SmscInit: SMSC 91C111 (Rev. 2) detected at address 0xABA00300
+SmscInit: Set Ethernet MAC Address: 00:07:92:FF:FF:AC
+SmscInit : using internal PHY
+SmscInit : Start Autonegotiation 
+SmscInit() with Factory MAC successful...
+locInitHardware : SMCReadEEPROM0 = 0xA000 
+locInitHardware : SMCReadEEPROM1 = 0x45 
+locInitHardware : SMCReadEEPROM2 = 0xxxxx 
+SmscInit: SMSC 91C111 (Rev. 2) detected at address 0xABA00300
+SmscInit: Set Ethernet MAC Address: 00:A0:45:xx:xx:xx
+SmscInit : using internal PHY
+SmscInit : Start Autonegotiation 
+locInitHardware : check for FW DNLD REQ
+locInitHardware : FW DNLD REQ state = 0x0
+press any key to enter monitor program ...
+Init CF Card
+
+
+ CP3 System Monitor     Command List
+-----------------------------------------------------------
+a           display ATA card info
+c           enter config menue
+d <adr>     enter memory dump menu (adress optional)
+f           load OS from internal flash
+i           identify FLASH Memory
+l           load OS from ATA card
+o           display DOS Filesystem Info
+p           FW_UPD from CF-Card
+q           FW_UPD over ethernet (BootP)
+r           list ATA card tuples
+s <adr>     display ATA data sectors (adress optional)
+t           dump Boot File cluster chain
+u           Restore default registry
+v           set ResetBootStat Register to a user defined value
+w <adr>     enter write to memory menu (adress optional)
+z           load ZIP-OS from internal flash
+h           Hardwaretest 
+?           show this help text
+
+>

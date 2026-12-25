@@ -1,0 +1,35 @@
+diff '--color=auto' -ru '--exclude=*.o' '--exclude=*.exe' '--exclude=imports.txt' '--exclude=Resource.h' dl/VNCView/src/win/conmgr.cpp bau/vncview/win/conmgr.cpp
+--- dl/VNCView/src/win/conmgr.cpp	2026-12-25 09:50:28.719108249 +0100
++++ bau/vncview/win/conmgr.cpp	2026-12-25 09:51:30.380803127 +0100
+@@ -2,6 +2,7 @@
+ //  email wolfgang@pocketvnc.com
+ //  This file is part of the MobileVNC viewer software.
+ //
++#include <ctype.h>
+ #include "conmgr.h"
+ 
+ SOCKET oSock;
+diff '--color=auto' -ru '--exclude=*.o' '--exclude=*.exe' '--exclude=imports.txt' '--exclude=Resource.h' dl/VNCView/src/win/ui.cpp bau/vncview/win/ui.cpp
+--- dl/VNCView/src/win/ui.cpp	2026-12-25 09:50:28.720070375 +0100
++++ bau/vncview/win/ui.cpp	2026-12-25 09:51:30.401071309 +0100
+@@ -456,15 +456,11 @@
+ 	
+     if(fullscreen)
+ 	{
+-		HMONITOR hmon = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
+-		MONITORINFO mi = { sizeof(mi) };
+-		if (GetMonitorInfo(hmon, &mi)) 
+-		{
+-			windowLeft = mi.rcMonitor.left;
+-			windowTop = mi.rcMonitor.top;
+-			windowWidth = mi.rcMonitor.right - mi.rcMonitor.left;
+-			windowHeight = mi.rcMonitor.bottom - mi.rcMonitor.top;
+-		}
++		/* Windows CE 4.2: kein Mehrschirm-API, Bildschirmgroesse direkt abfragen */
++		windowLeft = 0;
++		windowTop = 0;
++		windowWidth = GetSystemMetrics(SM_CXSCREEN);
++		windowHeight = GetSystemMetrics(SM_CYSCREEN);
+ 	}
+ 	/* The class is registered, let's create the program*/
+     hwnd = CreateWindowEx (

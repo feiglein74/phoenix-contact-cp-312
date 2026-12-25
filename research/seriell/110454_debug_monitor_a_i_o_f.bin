@@ -1,0 +1,229 @@
+
+##### gesendet: a #####
+a
+Init CF Card
+DEVICE FUNCTION (21) : Code = 04, Flags = 01
+FUNCTION EXT.   (22) : Type = 01, Interface = 01
+ATA Disk info for card in slot 0 :
+base adress  = B2000000 
+LBA support  = 1 
+total blocks = 125184 
+cylinders    = 978 
+heads        = 4 
+sectors/trk  = 32 
+bytes/sector = 512 
+capacity     = 62592 KB
+
+ Adr\Ofs  |   00   02   04   06   08   0a   0c   0e  |      ASCII
+----------+------------------------------------------+-----------------
+ 00000000 | 848A 03D2 0000 0004 0000 0200 0020 0001  | ............. ..
+ 00000010 | E900 0000 2020 3530 3637 3739 4330 3641  | ....  506779C06A
+ 00000020 | 3732 3436 3030 3034 0002 0002 0004 5265  | 72460004......Re
+ 00000030 | 7620 312E 3030 3634 4D42 2043 4848 2020  | v 1.0064MB CHH  
+ 00000040 | 2020 2020 2020 2020 2020 2020 2020 2020  |                 
+ 00000050 | 2020 2020 2020 2020 2020 2020 2020 0001  |               ..
+ 00000060 | 0000 0200 0000 0200 0000 0001 03D2 0004  | ................
+ 00000070 | 0020 E900 0001 0100 E900 0001 0000 0000  | . ..............
+
+Partition | Start Blk. | End Block  | OS ID | Boot Flag
+----------+------------+------------+-------+------------
+        1 |  00000020  |  0001E860  |    06 |    80 
+        2 |  00000000  |  00000000  |    00 |    00 
+        3 |  00000000  |  00000000  |    00 |    00 
+        4 |  00000000  |  00000000  |    00 |    00 
+
+>
+>
+##### gesendet: i #####
+i
+Bank 0 : Intel StrataFlash Memory
+128 MBit Device / SyncFlash K3 (32 MBytes total)
+
+>
+>
+##### gesendet: o #####
+o
+Init CF Card
+DEVICE FUNCTION (21) : Code = 04, Flags = 01
+FUNCTION EXT.   (22) : Type = 01, Interface = 01
+DOSInit() : BIGDOS Boot Sector found 
+DOS boot sector info for card in slot 0 :
+Partition      =        1 
+OS ID          =     0x06 
+Boot Sector    = 00000020 
+Start FAT      = 00000021 
+Start Root Dir = 00000117 
+Start Data     = 00000137 
+End Data       = 0001E860 
+Num. Root Entr.=      512 
+Sect./Cluster  =        4 
+Number of Cluster = 31296 
+
+>
+>
+##### gesendet: f #####
+f
+Intel StrataFlash Memory 
+128 MBit Dev./ SyncFlashK3 (32 MBytes total)
+  Device Size = 0x01000000, Block Size  = 0x00040000
+  Num. Blocks = 0x00000080, WriteBuffer Size = 0x00000080 bytes
+FwlGetData...
+Load Image from internal flash addr 0xB6200100...
+Found pTOC signature in Flash Image, pToc = 0xB7148C6C
+  physfirst = 0x80000000, physlast = 0x80F4AC18
+  pdwImage  = 0x80000000, dwDwords = 0x003D2B07, Image Size = 15 MB 
+BootFlash(): ImgSize = 0x00F4AC19
+15 MBs to load ...
+14 MBs to load ...
+13 MBs to load ...
+12 MBs to load ...
+11 MBs to load ...
+10 MBs to load ...
+9 MBs to load ...
+8 MBs to load ...
+7 MBs to load ...
+6 MBs to load ...
+5 MBs to load ...
+4 MBs to load ...
+3 MBs to load ...
+2 MBs to load ...
+1 MBs to load ...
+
+Image Transfer Complete
+Building Checksum ...
+
+ CHECKSUM OK dwCRCRam=19B7778D
+Starting OS ...
+ClearSEDBuffer:fbp=0xA8400000, numberofdwords=0x00050000
+StartOS(): ImgSize = 15MB
+Found pTOC signature.
+PhysStart = 0x80000000 
+ROMHDR at Address 80F48B6Ch
+  dllfirst = 0x01EE01EE, dlllast = 0x02000000
+  physfirst = 0x80000000, physlast = 0x80F4AC18
+  nummods = 0x00000091
+  ulRAMStart = 0x8C120000, ulRAMFree = 0x8C14A000, ulRAMEnd = 0x8CE00000
+  ulCopyEntries = 0x00000001, ulCopyOffset = 0x80586FBC
+  ulProfileLen = 0x00000000, ulProfileOffset = 0x00000000
+  numfiles = 0x00000082
+  ulKernelFlags = 0x00000001, ulFSRamPercent = 0x00008080
+  ulDrivglobStart = 0x00000000, ulDrivglobLen = 0x00000000
+  ulTrackingStart = 0x00000000, ulTrackingLen = 0x00000000
+Verify checksums...
+Checksums verified correct.
+CLEANBOOT Clearing RAM from 8C120000h-8CE00000h.
+StartOS(): RAM dwLaunchAddr = 0xA1001000...
+
+ Jumping to image at A1001000h
+
+******************************************************
+******************************************************
+******************************************************
+******************************************************
+******************************************************
+OEMInitDebugSerial using STUART
+Windows CE Kernel for ARM   Built on Nov  7 2003 at 18:39:55
+ProcessorType=02d0  Revision=6
+sp_abt=ffff5000 sp_irq=ffff2800 sp_undef=ffffc800 OEMAddressTable = 8000267c
+Initialize first KB of free RAM area at 0x8C14A000...
+Initialize driver globals area...
+set IBS sysfail bit in OEMInit()
+InitClock...
+CheckSerialRtc() - SerialRtc found A5 
+Firmware Init Done.
+OEMGetExtensionDRAM : entry
+Cleaning extended DRAM from 0x81000000 to 0x83000000 
+OEMGetExtensionDRAM : ExtDRAMSize = 0x2000000
+OEMGetExtensionDRAM : ImgSize = 15 MB 
+OEMGetExtensionDRAM : lpMemStart = 0x81000000
+OEMGetExtensionDRAM : lpMemLen = 0x2000000
+Sp=ffffc7cc
+IOCTL_HAL_INIT_RTC - no batt found
+Resetting real time clock to kernel provided date
+FlashGetInfo() : Intel StrataFlash Memory   128 MBit Dev./ SyncFlash K3 (32 MBytes total)
+  Device Size = 0x1000000, Block Size  = 0x40000
+  Num. Blocks = 0x80, WriteBuffer Size = 0x80 bytes
+ReadRegistryFromOEM() : 268789 bytes read
+IOCTL_HAL_INITREGISTRY...
+REGINIT : DHCP activated
+G4 SerNo=020000xxxxx 
+DevName=CP312_000xxxxx 
+DevDesc=CP312-ETH WinCE 4.2 
+wallpaper=\Windows\PxC_800x600.bmp 
+PCMCIADriverInit: Done!.
+	SMSC LAN91C111 WindowsCE.NET 4.2 (NDIS5.0) Driver V2.0 Build#1040803
+LAN91C111:Interrupt Registered !!! 
+LAN91C111: MAC Address - 00-A0-45-xx-xx-xx
+
+PxC-ATADetct: PHOENIX CONTACT IBS CF FLASH STANDARD  
+Detect PxC CF Flash Disk....OK 
+
+PxC-ATADetct: PHOENIX CONTACT IBS CF FLASH STANDARD  
+Detect PxC CF Flash Disk....OK 
+LIO: Init(Drivers\Active\09)
+LIO: NVRAM Size = 124 kB
+LIO-IoInit: entry..
+LedBlinkThread entry 
+locBuildBootStat : byBootResetStat= 0x0 
+locBuildBootStat : g_oBootStat.byResetStat   = 0x2 
+locBuildBootStat : g_oBootStat.byBootStat    = 0x0 
+locBuildBootStat : g_oBootStat.wSelfTestStat = 0x1C 
+LIO_Init: Init Done
+IBSDRV: IST_Prior = 0x32 
+IBSDRV: PPCS_Prior = 0x50
+IBSDRV: IST_Wait_Time = 0x14 
+IBSDRV: W_MXI_T_Prior = 0x80 
+IBSDRV: R_MXI_T_Prior = 0x8C 
+IBSDRV: Allocated DPM_Addr = 0x310000
+IBSDRV: baseAddrDPM: 0x310000
+LioCheckCf1Disk : CF1-Slot Disk detected!
+**************NODE_INIT_FAIL!!
+IBSDRV: IbsDeinit()
+PHCD: ioPhysicalBase 0x11000000, IoSpace 0x0
+PHCD: ioPortBase 0x3B0000, portBase 0x11000000
+PHCD: HW found! current version: 10; permissible Version: 10
+-CPHCD::Initialize device/pipe/hw classes OK! 
+Selectddi.exe startet 
+DisplID = 9 
+Selectddi.exe exit 
+SED1386 GetModeEntryFromRegistry(): 
+  Width = 800     Height = 600    Bpp = 16   Rotation = 0
+  m_Entry:5 DispAtInit:0 m_DispAtInit:1
+Epson::VirtualPortAddr = 0x110000
+Epson::VirtualVmemAddr = 0x120000
+Epson::VirtualBltAddr = 0x260000
+HID_Class:3 SubClass:1 Protokoll:1
+HID_Set: CursorState = 0
+HID_Class:3 SubClass:0 Protokoll:0
+HID_Set: CursorState = 0
+HID_Class:3 SubClass:1 Protokoll:1
+HID_Set: CursorState = 0
+HID_Class:3 SubClass:1 Protokoll:2
+HID_Set: CursorState = 0
+HID_Set: CursorState = 1
+HID_Class:3 SubClass:0 Protokoll:0
+HID_Set: CursorState = 1
+Matrixscanner started
+CFLaunch started
+Found calibration data....
+CF Launch wait for CfDisk
+CF Launch : CfDisk visible !
+CF Launch : Ehernet Status  :1 
+ command line = \windows\AppStarter.exe fileparams =  
+AppStarter: ProVisit_OPC_Starter entry...
+SetupCfDisk: CF_Card in Slot0 detected...
+AppStarter: \CfDisk\KW_ProVisIt\visit.ini successfull copied to \windows\KW_ProVisIt...
+AppStarter: detected IBS G4 Master...
+CTaskBar::CTaskBar -->TaskbarOnTop= 0x0
+LastProjectFilePath = \CfDisk\KW_ProVisIt\demo.vwt 
+FindFirstFile: = \CfDisk\KW_ProVisIt\demo.vwt found
+locGetBootStat:  CF1_DISK_PRES
+locGetInfo!
+DhcpIPAddress = 192.0.2.172 
+DhcpSubnetMask = 255.255.255.0 
+DhcpDefaultGateway = 192.0.2.1 
+locGetInfo::sethostname(): CP312_000xxxxx 
+locGetInfo::sethostname() succeeded 
+locGetBootStat:  CF1_DISK_PRES
+logFindVisuProject Thread entry... 
+IOCTL_LIO_ENA_WDG : Service-Function!

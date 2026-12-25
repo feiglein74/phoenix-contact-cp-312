@@ -1,0 +1,166 @@
+*******Beginning System Initialization*******
+     SDCLK[1]   = MemClk
+     MemClk     = 99.53 MHz
+     Run Mode   = 4 * MemClk
+     Turbo Mode = Run Mode
+HW_IDENT 64MB
+
+Beginning SDRAM Scrub...
+SDRAM Scrub Complete
+
+******************************************************
+******************************************************
+******************************************************
+******************************************************
+******************************************************
+OEMInitDebugSerial using STUART
+
+Microsoft Windows CE Ethernet Bootloader Common Library Version 1.0 Built Nov  5 2004 09:48:43
+Microsoft Windows CE Ethernet Bootloader 3.3 for TESIPAN PXA255 (Jun 19 2006)
+set DBG_ETH_GLOBALS to 0
+
+Resetting factory default configuration ... 
+DisplID: 9
+Initializing SED1386 Graphic-Controller: SED1386_entry
+sw_init, DisplID: 9
+GetFrameBufferPointer(): PhysicalPortAddr: A8200000
+GetFrameBufferPointer(): PhysicalVmemAddr: A8400000
+GetFrameBufferPointer(): PhysicalBltAddr: A8300000
+ClearSEDBuffer:fbp=0xA8400000, numberofdwords=0x00050000
+SetRegisters... 
+SetMode -> Displayloescher 
+SEDSetPalette...
+System ready!
+Preparing for download...
+
+  NVRAM 128 kBytes found!
+  SRAM 0 kBytes found!
+Bank 0 : Intel StrataFlash Memory
+128 MBit Device / SyncFlash K3 (32 MBytes total)
+device running in normal mode ...
+SmscInit: SMSC 91C111 (Rev. 2) detected at address 0xABA00300
+SmscInit: Set Ethernet MAC Address: 00:07:92:FF:FF:AC
+SmscInit : using internal PHY
+SmscInit : Start Autonegotiation 
+SmscInit() with Factory MAC successful...
+locInitHardware : SMCReadEEPROM0 = 0xA000 
+locInitHardware : SMCReadEEPROM1 = 0x45 
+locInitHardware : SMCReadEEPROM2 = 0xxxxx 
+SmscInit: SMSC 91C111 (Rev. 2) detected at address 0xABA00300
+SmscInit: Set Ethernet MAC Address: 00:A0:45:xx:xx:xx
+SmscInit : using internal PHY
+SmscInit : Start Autonegotiation 
+locInitHardware : check for FW DNLD REQ
+locInitHardware : FW DNLD REQ state = 0x0
+press any key to enter monitor program ...
+Init CF Card
+Boot WinCE from CF-Disk ...
+DEVICE FUNCTION (21) : Code = 04, Flags = 01
+FUNCTION EXT.   (22) : Type = 01, Interface = 01
+DOSInit() : BIGDOS Boot Sector found 
+DOS boot sector info for card in slot 0 :
+Partition      =        1 
+OS ID          =     0x06 
+Boot Sector    = 00000020 
+Start FAT      = 00000021 
+Start Root Dir = 00000117 
+Start Data     = 00000137 
+End Data       = 0001E860 
+Num. Root Entr.=      512 
+Sect./Cluster  =        4 
+Number of Cluster = 31296 
+File 'nk.bin' : Start Sektor : 0000049F
+Downloading .NB0 file
+XLoading 00007A58h blocks from ATA card in slot 0
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+Image Transfer Complete
+Starting OS ...
+ClearSEDBuffer:fbp=0xA8400000, numberofdwords=0x00050000
+StartOS(): RAM dwLaunchAddr = 0xA1001000...
+
+ Jumping to image at A1001000h
+
+******************************************************
+******************************************************
+******************************************************
+******************************************************
+******************************************************
+OEMInitDebugSerial using STUART
+Windows CE Kernel for ARM   Built on Nov  7 2003 at 18:39:55
+ProcessorType=02d0  Revision=6
+sp_abt=ffff5000 sp_irq=ffff2800 sp_undef=ffffc800 OEMAddressTable = 8000267c
+Initialize first KB of free RAM area at 0x8C14A000...
+Initialize driver globals area...
+set IBS sysfail bit in OEMInit()
+InitClock...
+CheckSerialRtc() - SerialRtc found A5 
+Firmware Init Done.
+OEMGetExtensionDRAM : entry
+Cleaning extended DRAM from 0x81000000 to 0x83000000 
+OEMGetExtensionDRAM : ExtDRAMSize = 0x2000000
+OEMGetExtensionDRAM : ImgSize = 0 MB 
+OEMGetExtensionDRAM : lpMemStart = 0x81000000
+OEMGetExtensionDRAM : lpMemLen = 0x2000000
+Sp=ffffc7cc
+IOCTL_HAL_INIT_RTC - no batt found
+Resetting real time clock to kernel provided date
+FlashGetInfo() : Intel StrataFlash Memory   128 MBit Dev./ SyncFlash K3 (32 MBytes total)
+  Device Size = 0x1000000, Block Size  = 0x40000
+  Num. Blocks = 0x80, WriteBuffer Size = 0x80 bytes
+ReadRegistryFromOEM() : 268789 bytes read
+IOCTL_HAL_INITREGISTRY...
+REGINIT : DHCP activated
+G4 SerNo=020000xxxxx 
+DevName=CP312_000xxxxx 
+DevDesc=CP312-ETH WinCE 4.2 
+wallpaper=\Windows\PxC_800x600.bmp 
+PCMCIADriverInit: Done!.
+IBSDRV: IST_Prior = 0x32 
+IBSDRV: PPCS_Prior = 0x50
+IBSDRV: IST_Wait_Time = 0x14 
+IBSDRV: W_MXI_T_Prior = 0x80 
+IBSDRV: R_MXI_T_Prior = 0x8C 
+IBSDRV: Allocated DPM_Addr = 0x170000
+IBSDRV: baseAddrDPM: 0x170000
+
+PxC-ATADetct: PHOENIX CONTACT IBS CF FLASH STANDARD  
+Detect PxC CF Flash Disk....OK 
+
+PxC-ATADetct: PHOENIX CONTACT IBS CF FLASH STANDARD  
+Detect PxC CF Flash Disk....OK 
+**************NODE_INIT_FAIL!!
+IBSDRV: IbsDeinit()
+LIO: Init(Drivers\Active\07)
+LIO: NVRAM Size = 124 kB
+LIO-IoInit: entry..
+LedBlinkThread entry 
+locBuildBootStat : byBootResetStat= 0x0 
+locBuildBootStat : g_oBootStat.byResetStat   = 0x2 
+locBuildBootStat : g_oBootStat.byBootStat    = 0x0 
+locBuildBootStat : g_oBootStat.wSelfTestStat = 0x1C 
+LIO_Init: Init Done
+	SMSC LAN91C111 WindowsCE.NET 4.2 (NDIS5.0) Driver V2.0 Build#1040803
+LAN91C111:Interrupt Registered !!! 
+LAN91C111: MAC Address - 00-A0-45-xx-xx-xx
+PHCD: ioPhysicalBase 0x11000000, IoSpace 0x0
+PHCD: ioPortBase 0x320000, portBase 0x11000000
+PHCD: HW found! current version: 10; permissible Version: 10
+-CPHCD::Initialize device/pipe/hw classes OK! 
+Selectddi.exe startet 
+DisplID = 9 
+Selectddi.exe exit 
+SED1386 GetModeEntryFromRegistry(): 
+  Width = 800     Height = 600    Bpp = 16   Rotation = 0
+  m_Entry:5 DispAtInit:0 m_DispAtInit:1
+Epson::VirtualPortAddr = 0x110000
+Epson::VirtualVmemAddr = 0x120000
+Epson::VirtualBltAddr = 0x260000
+HID_Class:3 SubClass:1 Protokoll:1
+HID_Set: CursorState = 0
+HID_Class:3 SubClass:0 Protokoll:0
+HID_Set: CursorState = 0
+HID_Class:3 SubClass:1 Protokoll:1
+HID_Set: CursorState = 0
+HID_Class:3 SubClass:1 Protokoll:2
+HID_Set: CursorState = 0
+HID_Set: CursorState = 1
