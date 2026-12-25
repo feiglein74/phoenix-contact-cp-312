@@ -82,7 +82,7 @@ Home Assistant nutzen.
 | Logik | Xilinx XCR3128XL (CPLD) |
 | Grafik | Epson S1D13806, Display 800 × 600, 16 Bit, resistiver Touch |
 | Netzwerk | SMSC LAN91C111, 10/100 MBit |
-| Sonstiges | 4 × ZMD UL634H256SC nvSRAM, CF-Steckplatz (64-MB-Karte), USB-Host (Philips), INTERBUS-Karte mit MC68332, Batterie im Deckel, 5 Folientasten im Rahmen |
+| Sonstiges | Summer mit drei Tonhöhen (über `CP3Buzzer` aus `cp3api.dll`), kein Lautsprecher; Hintergrundbeleuchtung schaltbar über CPLD-Register 0x08000010, Bit 6; 4 × ZMD UL634H256SC nvSRAM, CF-Steckplatz (64-MB-Karte), USB-Host (Philips), INTERBUS-Karte mit MC68332, Batterie im Deckel, 5 Folientasten im Rahmen |
 | Betriebssystem | Windows CE 4.2 („Tesipan"), Kern vom 07.11.2003, Abbild vom 27.10.2006 |
 | Bootloader | „Microsoft Windows CE Ethernet Bootloader 3.3 for TESIPAN PXA255" vom 19.06.2006 |
 
@@ -199,8 +199,8 @@ aber einen eigenen Vorspann und eine eigene Hardwarebeschreibung; nicht begonnen
 - **`hallo.exe`:** Testprogramm, läuft auf dem Gerät.
 - **`view.exe`:** VNC-Betrachter (VNCView, MIT-Lizenz) mit drei Anpassungen; gebaut, auf dem Gerät nie getestet.
 - **`panel.exe`:** eigener MQTT-Client, 12 Tasten im Vollbild. Beschreibung und Themen:
-  `tools/panel/LIESMICH.md`. Läuft auf dem Gerät, startet automatisch, getestet gegen einen Test-Broker
-  am Laptop.
+  `tools/panel/LIESMICH.md`. Läuft auf dem Gerät, startet automatisch, verbunden mit dem eigenen
+  MQTT-Broker.
 
 Programme kommen per FTP nach `/webs/` und liegen dann unter `\CfDisk\cfroot\webs\`. Eine laufende `.exe`
 lässt sich nicht überschreiben; erst beenden.
@@ -218,8 +218,8 @@ Das Betriebssystem und der Bootloader im Flash sind unverändert.
 
 ## 9. Offene Punkte
 
-- `panel.ini` zeigt noch auf den Test-Broker am Laptop; Umstellung auf den eigenen Mosquitto und Belegung der
-  Tasten in Home Assistant stehen aus. Anmeldung mit Benutzer/Passwort ist ungetestet.
+- Das Panel meldet sich seit 25.12.2026 am eigenen Broker an (mit Benutzer und Passwort). Die Belegung der
+  Tasten und die Automationen in Home Assistant stehen aus.
 - Panel: Zeilenumbruch für lange Beschriftungen, weitere Anzeigen, Abdunkeln; Diagnosemeldungen noch enthalten.
 - Batterie anschließen und prüfen, ob die Uhr hält.
 - Feste Adresse im Router für das Gerät.

@@ -3,16 +3,19 @@
 Stand 25.12.2026. Das Gerät läuft; offen ist der Weg zum Panel für Home Assistant und einige Hardwarefragen.
 
 ## 1. Panel an Home Assistant anbinden
-**Status:** offen
-- `panel.ini` auf den eigenen MQTT-Broker umstellen (eigener Benutzer nur für das Panel; das Passwort liegt im
-  Klartext auf der Karte und ist per FTP ohne Anmeldung lesbar).
-- Anmeldung mit Benutzer und Passwort testen (eingebaut, nie gegen einen echten Broker gelaufen).
+**Status:** begonnen – das Panel meldet sich seit 25.12.2026 am eigenen Broker an (`cp312/status = online`)
+- Erledigt: `panel.ini` auf den eigenen MQTT-Broker umgestellt, Anmeldung mit Benutzer und Passwort läuft.
+- Offen: eigener Benutzer nur für das Panel (zurzeit ein gemeinsam genutzter; das Passwort liegt im Klartext auf
+  der Karte und ist per FTP ohne Anmeldung lesbar).
 - Belegung der zwölf Tasten festlegen, Automationen in Home Assistant schreiben.
 
 ## 2. Panel ausbauen
 **Status:** offen
-- Zeilenumbruch für lange Beschriftungen, Werteanzeigen (Temperatur, Uhr), mehrere Seiten, Abdunkeln.
-- Diagnosemeldungen (`cp312/debug`) wieder entfernen oder abschaltbar machen.
+- Zeilenumbruch für lange Beschriftungen, Werteanzeigen (Temperatur, Uhr), mehrere Seiten.
+- Erledigt 25.12.2026: Summer über MQTT, Beleuchtung aus nach Zeit, Aufwecken durch Berührung ohne Tastenauslösung.
+  Offen dazu: Abschaltzeit festlegen und in `panel.ini` eintragen (`dimafter`), Stromaufnahme messen.
+- Diagnosemeldungen (`cp312/debug`) und die Diagnose-Topics (`set/video`, `set/s1d`, `set/gpio`, `set/mem`) wieder
+  entfernen oder abschaltbar machen – `set/mem` schreibt beliebige Hardware-Register.
 - Entscheiden, ob die Herstellerprogramme weiter mitstarten sollen (`startpath00`).
 
 ## 3. Batterie und Uhr
@@ -38,3 +41,11 @@ Stand 25.12.2026. Das Gerät läuft; offen ist der Weg zum Panel für Home Assis
 - Verändertes Windows-CE-Abbild von der Karte starten (Weg ist erprobt, siehe `README.md` Abschnitt 6).
 - Linux auf dem Gerät: nicht begonnen; bräuchte eigenen Vorspann und Hardwarebeschreibung.
 - VNC-Betrachter `view.exe` ist gebaut, aber nie auf dem Gerät getestet.
+
+## Vertagt auf nach Neujahr: PLC-LED abschalten
+
+Stand und alle Ausschlüsse in `research/CHRONIK.md` (Abschnitt „Front-LEDs"). Nächste Schritte: `wLedOut` (+0x0A) Bit 4/5
+prüfen (dafür im Panel schnell nachschreiben, weil der Kern das Register laufend überschreibt), dann `wBCR` (+0x0C) und
+`wRtcOut` (+0x12) bitweise. Erst danach die Diagnose-Topics entfernen. Außerdem offen: Stromaufnahme messen, `dimafter`
+in `panel.ini` festlegen.
+

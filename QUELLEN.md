@@ -21,6 +21,7 @@ Arbeitsnotizen nicht festgehalten; die Dokumente lassen sich über Titel und Num
 | Intel PXA255 Processor Electrical, Mechanical, and Thermal Specification (Kugelbelegung) | 278805-002 |
 | Intel StrataFlash Synchronous Memory (K3/K18), 28F128K3 | 290737-004 (2002), 290737-009 (2005) |
 | Samsung K4S561632E, SDRAM 256 Mb E-die | Rev. 1.5, Mai 2004 |
+| Epson S1D13806 Embedded Memory Display Controller, Hardware Functional Specification | X28B-A-001-13, 10.02.2004 (nur online gelesen, nicht lokal abgelegt) |
 
 ## Software und Werkzeuge
 

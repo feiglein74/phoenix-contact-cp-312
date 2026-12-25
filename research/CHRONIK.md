@@ -520,3 +520,75 @@ Vom Nutzer in RegEdit eingetragen: `HKEY_LOCAL_MACHINE\CFLaunch`, `startpath01 =
 - In Fotos geschwärzt: Typenschild (Strichcode, Nummer, hinterer Teil der MAC-Adresse) und die Nummern auf dem Windows-CE-Lizenzaufkleber in `bilder/05_rahmen_typenschild_schalter/20261218_072940`, `…072941`, `…072945`, `…072947`; der Seriennummern-Aufkleber der INTERBUS-Karte in `bilder/04_interbus_master/20261218_072852`, `…072855`, `…072858`, `…072859`. Diese acht Fotos sind dabei neu gespeichert worden (aufrecht, ohne Metadaten).
 - Ebenfalls unkenntlich gemacht: die laufenden Nummern auf den Aufklebern der Hauptplatine („GPR …") und der Zusatzplatine (zweite Zeile unter „76744.030"), im Text und in 12 Fotos (`bilder/01_…/20261217_222909`, `…222910`; `bilder/02_…/…222925`, `…222926`, `…222930`, `…222934`, `…222937`; `bilder/03_…/…222915`, `…222916`, `…222941`; `bilder/04_…/20261218_072832`, `…072839`). Die Typnummern 76772.031 und 76744.030 sind lesbar geblieben. Auch diese Fotos sind neu gespeichert worden.
 - Nicht geschwärzt: Aufkleber auf Display (LG.Philips, Strichcodes), Touch-Folie (S/N) und Inverter.
+
+### Ton: Summer-Funktion in der Hersteller-Bibliothek (25.12.2026, abends)
+
+Frage des Nutzers: Hat das Gerät einen Piepser oder Lautsprecher? Befund aus dem entpackten Abbild, nichts am Gerät gemessen:
+
+- **Kein Lautsprecher-Weg:** Im Abbild fehlen `waveapi.dll` und ein Audiotreiber (`ceconfig.h` nennt sie zwar als Bestandteile, die Dateien sind in der Modulliste nicht vorhanden). Die mitgelieferten `.wav`-Dateien sind damit ohne Wirkung. Im Anwenderhandbuch 6908 kommt kein Wort zu Ton, Summer oder Lautsprecher vor.
+- **Summer-Funktion vorhanden:** `cp3api.dll` exportiert `?CP3Buzzer@@YAXG@Z` (`void CP3Buzzer(unsigned short)`). Laut Disassemblat ruft sie `KernelIoControl` mit dem Code 0x0101284C auf; der Kern (`nk.exe`, Routine bei 0x800402B4) schreibt den übergebenen Wert, um 6 Bit nach links geschoben, als 16-Bit-Wort an die virtuelle Adresse **0xAB900018**. Bedeutung der Bits unbekannt (an/aus, Tonhöhe oder Dauer).
+- Kein Programm im Abbild nennt `CP3Buzzer` beim Namen; ob eines die Funktion über die Ordnungszahl benutzt, ist nicht geprüft.
+- **Offen:** ob ein Summer bestückt ist. Auf den Fotos habe ich keinen sicher erkannt.
+- Testprogramm `tools/buzzer/buzzer.c` (gebaut als `tools/ergebnis/buzzer.exe`, per FTP nach `/webs/` geladen): ohne Angabe die Werte 1, 2, 4 … 512 je 0,5 s, mit Zahl diesen Wert 1 s lang. 
+- **Erster Lauf (Nutzer, 25.12.2026 abends): zwei Töne gehört** – ein Summer ist also vorhanden. Welche der zehn Schritte tönten, ist nicht sicher (Vermutung des Nutzers: die ersten beiden). Das Programm zeigt deshalb jetzt vor jedem Wert eine Meldung (Werte 1, 2, 3, 4, 8 … 512, je 1 s).
+- **Zweiter Lauf (Nutzer): Werte 1, 2 und 3 geben je einen Ton, von 1 nach 3 höher werdend; ab Wert 4 bleibt der Summer stumm.** Damit sind die beiden unteren Bits des Arguments (Registerbits 6 und 7) die Tonwahl: 0 = aus, 1 = tief, 2 = mittel, 3 = hoch. Die Werte 4 bis 512 (Registerbits 8 bis 15 einzeln) bewirken hörbar nichts. Tonhöhen in Hertz nicht gemessen.
+
+### Helligkeit und Abdunkeln (25.12.2026, abends)
+
+- `cp3api.dll` exportiert `CP3SetBrightness`/`CP3GetBrightness` und `CP3SetContrast`/`CP3GetContrast` (je ein Zeiger auf ein Byte). Laut Disassemblat (Kern-Aufrufe 0x01012828/0x0101282C bzw. 0x01012820/0x01012824) schreibt der Kern `32 − Wert` an die virtuellen Adressen 0xA6E00004 (Helligkeit) und 0xA6D00004 (Kontrast). Vermutung, nicht belegt: das sind die Tastverhältnis-Register der beiden PWM-Kanäle des PXA255.
+- Versuch über das Panel (`cp312/set/brightness` 32, 24, 16, 8, 0 im Abstand von 5 s, 19:46:42 bis 19:47:07): laut Nutzer wird das Display zu kleineren Werten hin dunkler, „aber nur Nuancen", und war nie ganz aus.
+- Im Abbild gibt es die Systemsteuerungsseite für die Hintergrundbeleuchtung (`cplmain.cpl`, Registry `ControlPanel\BackLight` mit `ACTimeout`/`BatteryTimeout`), aber keinen Beleuchtungstreiber in der Modulliste; ob die Seite etwas bewirkt, ist nicht geprüft.
+- Offen: ein Weg, die Beleuchtung ganz abzuschalten. Nächster Versuch: Anfrage an den Bildschirmtreiber `sed1386.dll` über `ExtEscape` (im Panel als `cp312/set/video` eingebaut, noch nicht gelaufen).
+- Abfrage des Bildschirmtreibers über das Panel (`cp312/set/video = ?`, 19:53:31): `query set=0 get=0` – `sed1386.dll` unterstützt das Abschalten über `ExtEscape` (SETPOWERMANAGEMENT) nicht. Helligkeit beim Start des Panels: 32.
+- Registeradressen des Grafikbausteins aus der gespeicherten Registry im Flash (`Drivers\Display\SED1386_121_TFT`): `RegBase` = 0x14000000, `MemBase` = 0x14200000, `MediaPlug` = 0x14001000.
+- Aus dem Datenblatt des S1D13806 (X28B-A-001-13, Abschnitte 8.4 und 6.4; gelesen über eine Kopie im Netz): REG[000h] liest 1Ch (Produktcode 000111b, Revision 00b). REG[004h]/[005h] legen GPIO0–12 als Ein- oder Ausgang fest (1 = Ausgang), REG[008h]/[009h] setzen bzw. lesen sie. REG[040h] Bit 7 schaltet nur die Bilddaten auf null. REG[1F0h] Bit 0 schaltet den Stromsparmodus ein (Bit 4 muss 1 bleiben; danach kein Speicherzugriff), REG[1F1h] meldet den Zustand, REG[1FCh] Bit 0 schaltet die LCD-Signale ein und aus. **Der Baustein hat keinen eigenen Anschluss für die Displayversorgung oder die Beleuchtung**; wenn die Beleuchtung über ihn geschaltet wird, dann über einen der GPIO-Anschlüsse. Welcher das wäre, ist offen.
+- Im Panel als Diagnose eingebaut, noch nicht gelaufen: `cp312/set/s1d` (`r` = Register 000, 001, 004, 005, 008, 009, 040, 1F0, 1F1, 1FC melden; `w ADR WERT` = ein Byte schreiben).
+- Register des S1D13806 über das Panel gelesen (20:04:23): `000=1C 001=00 004=00 005=00 008=00 009=00 040=05 1F0=10 1F1=00 1FC=01`. Die Kennung 1Ch stimmt mit dem Datenblatt überein, der Zugriff aus einem normalen Programm auf 0x14000000 funktioniert also. **Alle 13 GPIO-Anschlüsse des Grafikbausteins sind Eingänge** – die Beleuchtung wird nicht über ihn geschaltet.
+- Adresstabelle des Kerns (`nk.exe`, Dateioffset 0x1A88) gelesen: virtuell 0xAB900000 = physikalisch 0x08000000 (CPLD-Register, dort auch der Summer bei +0x18); virtuell 0xA6200000 = physikalisch 0x40000000 (Prozessorregister). Damit sind 0xA6D00004 und 0xA6E00004 die Tastverhältnis-Register von PWM0 (Kontrast) und PWM1 (Helligkeit) – die Vermutung von oben ist bestätigt.
+- Startcode des Kerns (ab virtuell 0x80001300, Tabelle bei 0x8000152C): GPDR0 = 0xC3E39080, GPDR1 = 0x00BFAB82, GAFR0_L = 0x81004000, GAFR0_U = 0xA500001A, GAFR1_L = 0x699A8058, GAFR1_U = 0x00058AAA. Daraus abgelesen: GPIO16/17 sind die PWM-Ausgänge; **GPIO21 bis GPIO25 sind die einzigen Ausgänge der ersten beiden Bänke ohne Sonderfunktion** und damit Kandidaten für das Ein-/Ausschalten der Beleuchtung. Die dritte Bank (GPIO64–80) habe ich aus dem Code nicht abgelesen. Nichts davon ist am Gerät geprüft.
+- Im Panel als Diagnose eingebaut, noch nicht gelaufen: `cp312/set/gpio` (`r` = Register melden, `p N MS` = Ausgang N kurz umschalten und selbsttätig zurücksetzen).
+- GPIO-Register des PXA255 über das Panel gelesen (20:09:29, Gerät im Betrieb, Beleuchtung an): GPLR0–2 = 147DF3AD 29FFDFFF 03DFECE8; GPDR0–2 = C3E39880 00BFAB82 0001C000; GAFR0_L = 81004000, GAFR0_U = A500001A, GAFR1_L = 699A9558, GAFR1_U = 00058AAA, GAFR2_L = A0000000 (GAFR2_U in der Meldung abgeschnitten). Gegenüber dem Startcode ist zusätzlich GPIO11 Ausgang. **Ausgänge ohne Sonderfunktion und ihr Pegel: GPIO11 = 0, GPIO21 = 1, GPIO22 = 1, GPIO23 = 0, GPIO24 = 0, GPIO25 = 0.** In der dritten Bank sind nur GPIO78–80 Ausgänge (78 und 79 als Chip-Select; 80 vermutlich ebenso, nicht gelesen). Welcher der sechs die Beleuchtung schaltet, ist noch nicht ausprobiert.
+- Umschaltversuch über das Panel (`cp312/set/gpio = p N 2000`, 20:10:37 bis 20:11:46): GPIO21 und GPIO22 je 2 s auf 0, GPIO11, GPIO23, GPIO24 und GPIO25 je 2 s auf 1, jeweils selbsttätig zurückgesetzt; das Panel blieb online. **Laut Nutzer passierte bei keinem der sechs etwas am Display.** Die Beleuchtung wird also nicht über einen dieser Prozessor-Ausgänge geschaltet. Was die sechs Ausgänge schalten, ist offen.
+- **Bootloader, Einschalten der Anzeige (Disassemblat, Ladeadresse 0x8C078000 aus den Verweisen auf die Meldungstexte bestimmt):** Die Routine bei 0x8C08C7DC (Meldung „Initializing SED1386 Graphic-Controller") liest den Display-Typ aus CPLD-Register +0x14 (Bits 4–7; bei diesem Gerät 9) und ruft am Ende 0x8C08D928 auf. Diese setzt für PWM0 und PWM1 je Steuerwert 16, Tastverhältnis 16, Periode 255 und **löscht im CPLD-Register +0x10 (physikalisch 0x08000010, 16 Bit) erst die Bits 7 und 5, nach einer Wartezeit für die Display-Typen 8 bis 11 die Bits 7, 6 und 5**. Die Gegenroutine bei 0x8C08DA00 setzt die PWM-Register auf 0 und setzt in +0x10 nacheinander Bit 6 und Bit 5 und löscht Bit 7. Daraus gefolgert, nicht am Gerät geprüft: Display-Versorgung und Beleuchtung hängen an den Bits 5 bis 7 von CPLD +0x10, bei diesem Display-Typ bedeutet „gelöscht" eingeschaltet. Welches Bit die Beleuchtung ist, zeigt erst der Versuch.
+- Im Kern beschreibt eine Routine CPLD +0x16 mit 1 und setzt danach GPIO21 (0x8003EB84); Zweck unbekannt, sieht nach Neustart aus – nicht anfassen.
+- Im Panel als Diagnose eingebaut: `cp312/set/mem` (`r16 ADR N` lesen, `w16 ADR WERT` schreiben, `p16 ADR WERT MS` kurz ändern und zurücksetzen; auch mit 8 und 32 Bit).
+- CPLD-Register über das Panel gelesen (`cp312/set/mem = r16 08000000 10`, 20:16:01 und 20:16:07): untere Bytes von +0x00 bis +0x1E: FF 03 40 04/02 00 8F 01 0F 10 00 93 01 00 00 00 00 (das obere Byte wechselt zwischen den Lesungen und ist offenbar nicht belegt; +0x06 las einmal 04, einmal 02). +0x14 = 93 passt zum Display-Typ 9, +0x10 = 10 heißt Bits 5 bis 7 gelöscht. Ab +0x20 kam einmal 0000, einmal F260 – dort liegt vermutlich nichts.
+- **Versuch am Gerät (20:18 bis 20:20, je ein Bit von CPLD +0x10 für 3 s gesetzt, vom Panel selbst zurückgesetzt, Beobachtung des Nutzers):**
+
+  | Bit | geschriebener Wert | Wirkung |
+  |---|---|---|
+  | 5 | 0x30 | Bildschirm weiß, Beleuchtung bleibt an |
+  | 6 | 0x50 | **alles aus** (zweimal ausgeführt; beim ersten Mal vom Nutzer als „aus" gemeldet) |
+  | 7 | 0x90 | nichts zu sehen |
+
+  Damit ist Bit 6 von CPLD +0x10 (physikalisch 0x08000010) der Schalter für die Hintergrundbeleuchtung: 0 = an, 1 = aus. Das Panel blieb bei allen Versuchen am Netz. Stromaufnahme nicht gemessen.
+- Ins Panel eingebaut (noch nicht auf dem Gerät gelaufen): Zustand „aus" setzt Bit 6, Aufwecken löscht es; siehe `tools/panel/LIESMICH.md`.
+- Fertige Fassung am Gerät geprüft (20:22 bis 20:25): Beleuchtung per MQTT aus und an; mit `dimafter = 10` schaltet das Panel selbst ab (20:24:37) und geht bei Berührung wieder an (20:24:39), ohne dass dabei ein Tastendruck gemeldet wird; spätere Berührungen lösen normal aus. Der Touch arbeitet also auch bei ausgeschalteter Beleuchtung. Vom Nutzer so beobachtet und bestätigt.
+
+
+### Front-LEDs (PLC blinkt im Sekundentakt) – Suche, Stand 25.12.2026, 21:00
+
+Ziel: die blinkende PLC-LED abschalten. **Noch nicht gefunden.** Geprüft und ausgeschlossen:
+
+- `cp3api.dll` `CP3LedOpen`/`CP3LedState` → `localio.dll` (Tabelle mit 64 LEDs, Blink-Thread mit 500 ms) → Kern-IOCTL 0x01012804 → 8 Byte (invertiert) nach Kern-RAM 0x8C13FD08 (physisch 0xA013FD08). Die Tastenabfrage des Kerns (0x8003FE48) gibt je Spalte (Auswahl in CPLD +0x06) die unteren 4 Bit davon auf CPLD +0x0A aus. Am Gerät: `led 1 1 1` setzt Spalte 1 Bit 0 (Puffer `FF FE FF …`), LED 2 ändert nichts; an den Front-LEDs keine sichtbare Wirkung. Der Puffer war komplett `FF`, während PLC blinkte → die Front-LEDs hängen nicht an dieser Matrix.
+- CPLD +0x0A Bit 6/7 kommen aus dem Kern-Statusbyte 0xACF3031B (physisch 0xA0F3031B, steht auf `40`); auf `00` und `C0` gesetzt (je 6 s): keine Wirkung. Zurückgelesen wird +0x0A nicht als Ausgabewert.
+- CPLD +0x0E (Bootloader schreibt beim Start 1, 3, 7; im Betrieb `0F`): 0, 1, 3, 7 je 6 s: keine Wirkung.
+- CPLD +0x08 (`CP3WriteIO`; Bootloader schreibt dort 1 bzw. 2 in Fehler-Endlosschleifen): Bit 0, 1, 2 je 5 s: keine Wirkung (Bit 2 vom Nutzer nicht ausdrücklich bestätigt).
+- Schnelle Abtastung (etwa 8 je Sekunde, 5 bis 6 s): kein PXA-GPIO und kein CPLD-Register +0x00…+0x1E wechselt im Sekundentakt. Was wechselt: GPIO 7/12/16/28/31 (Takte, PWM, AC97), GPIO 58–77 unregelmäßig, CPLD +0x06 (Spaltenauswahl), +0x0A.
+- Messfehler bis 20:55: das Testskript tastete durch einen Empfangs-Timeout von 1 s fast genau im Sekundentakt ab; die früheren langsamen Abtastungen sagen über ein 1-Hz-Blinken nichts aus. Erst die schnelle Abtastung oben zählt.
+
+Offen: ob das Blinken schon vor dem Start von Windows CE beginnt (dann CPLD/Bootloader) oder erst danach (dann ein Programm); welcher Baustein die LED auf der Platine treibt.
+
+Nachtrag 21:05: Startablauf laut Nutzer: im roten Bootloader blinken PLC und SYS, dann beide aus, dann beginnt PLC zu blinken, erst danach erscheint Windows. Der Bootloader hat eine Testroutine (0x8C08822C), deren Meldungen die beschreibbaren CPLD-Register benennen (Zuordnung aus der Reihenfolge der Prüfungen im Code):
+
+| Offset | Name im Bootloader | Befund |
+|---|---|---|
+| +0x06 | `KbdOut` | Spaltenauswahl der Tastenabfrage |
+| +0x08 | `wPlcOut` | nimmt nur die unteren 4 Bit an (`FF` geschrieben, liest `0F`); alle vier 6 s gesetzt, Wirkung vom Nutzer nicht mehr bestätigt |
+| +0x0A | `wLedOut` | Bit 0–3 LED-Matrix, Bit 6/7 ohne Wirkung; Bit 4/5 schreibt der Kern immer als 0 – **ungeprüft** (Kern überschreibt das Register laufend) |
+| +0x0C | `wBCR` | liest `01`, **ungeprüft** |
+| +0x12 | `wRtcOut` | liest `00`, **ungeprüft** |
+| +0x18 | `wBeep` | Summer |
+
+Eingänge laut derselben Routine: +0x00 `KBD IN`/`PLC IN`, +0x02 KeySwitch und Batt_OK, +0x04 CPLD- und IBS-Revision, +0x14 `LCD_IDENT`/`HW_IDENT`/IBS-IDs. +0x0E ist ein Fortschrittsregister (Bootloader und Kern schreiben 1, 3, 7, 15), lässt sich schreiben und zurücklesen, wirkt nicht auf die LEDs. Vom Nutzer auf nach Neujahr vertagt. Am Gerät zurückgestellt: +0x08 = 0, +0x0E = `0F`, Statusbyte = `40`.
+
